@@ -29,6 +29,27 @@ PAGE_W, PAGE_H = 1180, 820
 #   paper      page background
 # ---------------------------------------------------------------------------
 PALETTES = {
+    # Project Social brand (brand guidelines V3). Core: terracotta, cream,
+    # charcoal. Supporting: warm blush, sage. Light tints (marked "tint") are
+    # mixed from those brand colours for writing panels; no new hues added.
+    "project_social": {
+        "status": "Project Social brand colours (terracotta, charcoal, cream, blush, sage)",
+        "primary":   "#C4622D",  # Terracotta
+        "deep":      "#2D2926",  # Charcoal
+        "cool":      "#C3D4C5",  # Sage, light tint
+        "highlight": "#E8A87C",  # Warm Blush
+        "blush":     "#F2D6C2",  # Warm Blush, light tint
+        "mint":      "#D6E2D7",  # Sage, lighter tint
+        "lavender":  "#EFE3D8",  # Cream / blush tint
+        "accent":    "#C4622D",  # Terracotta
+        "accent2":   "#E8A87C",  # Warm Blush
+        "teal":      "#7A9E7E",  # Sage
+        "corn":      "#F4E9DC",  # Cream, deeper tint
+        "ink":       "#2D2926",  # Charcoal
+        "paper":     "#FAF6F0",  # Cream
+        "white":     "#FFFFFF",
+        "day_headers": ["cool", "cool", "cool", "cool", "cool", "blush", "blush"],
+    },
     # Second supplied swatch (15 Dec 2026):
     # colourpallete/Color Palette for Graphic Designers, Brand Identity, Logo Design, Art & Other Creative Pursuits.png
     "retro_sorbet": {
@@ -71,7 +92,7 @@ PALETTES = {
     },
 }
 
-ACTIVE_PALETTE = "retro_sorbet"   # change to "fruit" for the first version
+ACTIVE_PALETTE = "project_social"   # or "retro_sorbet" / "fruit"
 
 _pal = PALETTES[ACTIVE_PALETTE]
 PALETTE_STATUS = _pal["status"]

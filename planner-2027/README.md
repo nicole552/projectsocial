@@ -26,7 +26,7 @@ Everything is in `src/planner_config.py`:
 
 | Setting | What it does |
 | --- | --- |
-| `ACTIVE_PALETTE` / `PALETTES` | Colours, by role. **Provisional.** Active: `retro_sorbet` from the 12-colour swatch in `colourpallete/` (Canned Tomato `#EF6545`, Bali Pool `#037F71`, Dip at Twilight `#AECFD0`, Beach Umbrella `#FFD094`, Shortcake `#FCC4C0`, Mint No Chip `#DDF2B8`, Baby Lavender `#F9D4F8`, Baby Shower `#EA5E86`, Iced Tang `#F49625`, Bahamas Beach `#57B1A8`, ink Valentine Chocolate `#422F0E`). The first version is kept as `fruit`; set `ACTIVE_PALETTE = "fruit"` to switch back. |
+| `ACTIVE_PALETTE` / `PALETTES` | Colours, by role. Active: `project_social` (Terracotta `#C4622D`, Charcoal `#2D2926`, Cream `#FAF6F0`, Warm Blush `#E8A87C`, Sage `#7A9E7E`, plus light tints of blush and sage for writing panels). Also saved: `retro_sorbet` (12-colour swatch) and `fruit` (first swatch). Change one line to switch. |
 | `FONTS` | Cormorant Garamond (headings, dates, sticker labels) and Poppins (labels, buttons). Both are Project Social's web fonts and free under the SIL Open Font Licence. Cormorant Garamond only ships as a variable font, so static weights are cut from it at build time. |
 | `SHORTCUT_NAME` | Must match the iPad Shortcut name exactly: `Planner Add Event`. |
 | `LIFE_HQ_URL` | Currently `None`, so no Life HQ button is drawn. Paste the exact `https://` address of a Life HQ view and rebuild to add a button to the Work page header. No passwords or tokens in the link. |

@@ -47,7 +47,7 @@ PALETTES = {
         "ink":       "#422F0E",  # Valentine Chocolate
         "paper":     "#FCF7F1",  # swatch background
         "white":     "#FFFFFF",
-        "day_headers": ["cool", "mint", "lavender", "cool", "mint", "blush", "blush"],
+        "day_headers": ["cool", "cool", "cool", "cool", "cool", "blush", "blush"],
     },
     # First supplied swatch: colourpallete/download (1).png
     # Ink/paper are Project Social charcoal and cream.

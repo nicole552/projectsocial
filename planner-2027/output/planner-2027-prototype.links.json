@@ -10,27 +10,40 @@
    "page": 0,
    "page_name": "cover",
    "rect": [
-    310.0,
-    190,
-    546.0,
-    242
+    932,
+    396,
+    1040,
+    436
    ],
    "kind": "goto",
    "target": "january",
-   "label": "Open January  \u203a"
+   "label": "Open  \u203a"
   },
   {
    "page": 0,
    "page_name": "cover",
    "rect": [
-    574.0,
-    190,
-    810.0,
-    242
+    932,
+    296,
+    1040,
+    336
    ],
    "kind": "goto",
    "target": "week",
-   "label": "This week: 4 to 10 Jan  \u203a"
+   "label": "Open  \u203a"
+  },
+  {
+   "page": 0,
+   "page_name": "cover",
+   "rect": [
+    932,
+    196,
+    1040,
+    236
+   ],
+   "kind": "goto",
+   "target": "work",
+   "label": "Open  \u203a"
   },
   {
    "page": 0,

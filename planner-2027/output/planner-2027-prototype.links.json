@@ -114,6 +114,97 @@
    "page": 1,
    "page_name": "january",
    "rect": [
+    108.0,
+    494.0,
+    144.0,
+    526.0
+   ],
+   "kind": "goto",
+   "target": "week",
+   "label": "4"
+  },
+  {
+   "page": 1,
+   "page_name": "january",
+   "rect": [
+    207.71,
+    494.0,
+    243.71,
+    526.0
+   ],
+   "kind": "goto",
+   "target": "week",
+   "label": "5"
+  },
+  {
+   "page": 1,
+   "page_name": "january",
+   "rect": [
+    307.43,
+    494.0,
+    343.43,
+    526.0
+   ],
+   "kind": "goto",
+   "target": "week",
+   "label": "6"
+  },
+  {
+   "page": 1,
+   "page_name": "january",
+   "rect": [
+    407.14,
+    494.0,
+    443.14,
+    526.0
+   ],
+   "kind": "goto",
+   "target": "week",
+   "label": "7"
+  },
+  {
+   "page": 1,
+   "page_name": "january",
+   "rect": [
+    506.86,
+    494.0,
+    542.86,
+    526.0
+   ],
+   "kind": "goto",
+   "target": "week",
+   "label": "8"
+  },
+  {
+   "page": 1,
+   "page_name": "january",
+   "rect": [
+    606.57,
+    494.0,
+    642.57,
+    526.0
+   ],
+   "kind": "goto",
+   "target": "week",
+   "label": "9"
+  },
+  {
+   "page": 1,
+   "page_name": "january",
+   "rect": [
+    706.29,
+    494.0,
+    748.29,
+    526.0
+   ],
+   "kind": "goto",
+   "target": "week",
+   "label": "10"
+  },
+  {
+   "page": 1,
+   "page_name": "january",
+   "rect": [
     1126,
     594,
     1180,

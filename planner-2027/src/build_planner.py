@@ -259,10 +259,10 @@ class Page:
 
     def tabs(self):
         """Right-edge tabs. Only pages that exist get a tab, and every tab works."""
-        items = [("cover", "2027", "cherry", "white"),
-                 ("january", "JAN", "raspberry", "white"),
-                 ("week", "WEEK", "limeade", "ink"),
-                 ("work", "WORK", "blueberry", "ink")]
+        items = [("cover", "2027", "primary", "white"),
+                 ("january", "JAN", "deep", "white"),
+                 ("week", "WEEK", "highlight", "ink"),
+                 ("work", "WORK", "cool", "ink")]
         y = 130
         for name, label, col, ink in items:
             active = name == self.name
@@ -279,7 +279,7 @@ class Page:
             c.drawCentredString(0, -4.5, label)
             c.restoreState()
             if active:
-                self.star(x + 10, y + 10, 7, C["limeade"] if col != "limeade" else C["cherry"])
+                self.star(x + 10, y + 10, 7, C["highlight"] if col != "highlight" else C["primary"])
             self.add_link(x, y, W - x, h, "goto", name, f"Tab: {label}")
             y += h + 14
 
@@ -294,8 +294,8 @@ def background(p, colour=None):
 def header_band(p, colour, eyebrow, title, ink, sub=None):
     p.rect(30, 22, 1070, 82, fill=colour, r=18)
     # confetti dots inside the band, kept away from the text
-    for (dx, dy, r, col) in [(560, 36, 3, "white"), (600, 88, 2.5, "limeade"), (640, 44, 2, "strawberry"),
-                             (520, 92, 2, "white"), (690, 34, 2.5, "limeade")]:
+    for (dx, dy, r, col) in [(560, 36, 3, "white"), (600, 88, 2.5, "highlight"), (640, 44, 2, "blush"),
+                             (520, 92, 2, "white"), (690, 34, 2.5, "highlight")]:
         p.circle(dx, dy, r, C[col], alpha=0.8)
     p.text(56, 50, eyebrow, "label", 11, ink, tracking=2.6)
     p.text(54, 88, title, "display", 36, ink)
@@ -306,20 +306,20 @@ def header_band(p, colour, eyebrow, title, ink, sub=None):
 
 def build_cover(c):
     p = Page(c, "cover")
-    background(p, C["raspberry"])
+    background(p, C["deep"])
     # big soft shapes
-    p.circle(80, 90, 260, C["cherry"])
-    p.circle(1040, 760, 230, C["cherry"])
-    p.circle(150, 760, 120, C["strawberry"], alpha=0.9)
-    p.circle(980, 120, 90, C["blueberry"], alpha=0.95)
-    p.circle(60, 420, 40, C["limeade"])
-    p.circle(1060, 470, 26, C["limeade"])
+    p.circle(80, 90, 260, C["primary"])
+    p.circle(1040, 760, 230, C["primary"])
+    p.circle(150, 760, 120, C["blush"], alpha=0.9)
+    p.circle(980, 120, 90, C["teal"], alpha=0.95)
+    p.circle(60, 420, 40, C["mint"])
+    p.circle(1060, 470, 26, C["accent2"])
     # scattered stars and sparkles
-    for (x, y, r, col) in [(170, 230, 16, "limeade"), (230, 600, 10, "white"), (950, 300, 14, "strawberry"),
-                           (900, 640, 11, "limeade"), (120, 540, 8, "white"), (1030, 560, 9, "white"),
-                           (320, 110, 9, "strawberry"), (780, 80, 12, "limeade")]:
+    for (x, y, r, col) in [(170, 230, 16, "highlight"), (230, 600, 10, "white"), (950, 300, 14, "accent"),
+                           (900, 640, 11, "highlight"), (120, 540, 8, "white"), (1030, 560, 9, "white"),
+                           (320, 110, 9, "lavender"), (780, 80, 12, "highlight")]:
         p.star(x, y, r, C[col])
-    for (x, y, r, col) in [(260, 170, 12, "white"), (880, 200, 10, "white"), (200, 700, 14, "limeade"),
+    for (x, y, r, col) in [(260, 170, 12, "white"), (880, 200, 10, "white"), (200, 700, 14, "highlight"),
                            (960, 720, 12, "white")]:
         p.sparkle(x, y, r, C[col])
 
@@ -327,22 +327,22 @@ def build_cover(c):
     cx0, cy0, cw, ch = 240, 150, 640, 520
     p.rect(cx0 + 6, cy0 + 10, cw, ch, fill=C["ink"], r=28, alpha=0.25)
     p.rect(cx0, cy0, cw, ch, fill=C["paper"], r=28)
-    p.rect(cx0 + 16, cy0 + 16, cw - 32, ch - 32, stroke=C["strawberry"], lw=2, r=20)
-    p.washi(cx0 + 40, cy0 + 8, 150, 30, -14, "limeade", "cherry", "stripes")
-    p.washi(cx0 + cw - 40, cy0 + 10, 150, 30, 12, "blueberry", "white", "dots")
-    p.washi(cx0 + cw - 70, cy0 + ch - 4, 130, 28, -8, "strawberry", "cherry", "check")
+    p.rect(cx0 + 16, cy0 + 16, cw - 32, ch - 32, stroke=C["blush"], lw=2, r=20)
+    p.washi(cx0 + 40, cy0 + 8, 150, 30, -14, "highlight", "primary", "stripes")
+    p.washi(cx0 + cw - 40, cy0 + 10, 150, 30, 12, "teal", "white", "dots")
+    p.washi(cx0 + cw - 70, cy0 + ch - 4, 130, 28, -8, "blush", "primary", "check")
 
     mid = cx0 + cw / 2
-    p.text(mid, cy0 + 86, "MY PLANNER", "label", 13, C["cherry"], align="centre", tracking=6)
-    p.text(mid, cy0 + 268, str(cfg.YEAR), "display", 200, C["raspberry"], align="centre")
-    p.star(mid - 235, cy0 + 150, 16, C["limeade"])
-    p.star(mid + 240, cy0 + 270, 12, C["cherry"])
-    p.sparkle(mid + 215, cy0 + 130, 14, C["blueberry"])
+    p.text(mid, cy0 + 86, "MY PLANNER", "label", 13, C["primary"], align="centre", tracking=6)
+    p.text(mid, cy0 + 268, str(cfg.YEAR), "display", 200, C["deep"], align="centre")
+    p.star(mid - 235, cy0 + 150, 16, C["highlight"])
+    p.star(mid + 240, cy0 + 270, 12, C["accent"])
+    p.sparkle(mid + 215, cy0 + 130, 14, C["teal"])
     p.text(mid, cy0 + 366, f"{cfg.OWNER_NAME}'s year, one week at a time", "display_italic", 26, C["ink"], align="centre")
     p.text(mid, cy0 + 396, "Plan the week.  Chase the follow-ups.  Enjoy the rest.", "body", 13, C["ink"], align="centre")
 
-    p.button(mid - 250, cy0 + 428, 236, 52, "Open January  ›", C["cherry"], C["white"], "goto", "january", size=15)
-    p.button(mid + 14, cy0 + 428, 236, 52, "This week: 4 to 10 Jan  ›", C["limeade"], C["ink"], "goto", "week", size=14)
+    p.button(mid - 250, cy0 + 428, 236, 52, "Open January  ›", C["primary"], C["white"], "goto", "january", size=15)
+    p.button(mid + 14, cy0 + 428, 236, 52, "This week: 4 to 10 Jan  ›", C["highlight"], C["ink"], "goto", "week", size=14)
 
     p.text(560, 806, "Prototype  |  " + cfg.PALETTE_STATUS, "body", 9, C["white"], align="centre", tracking=0.3)
     p.tabs()
@@ -351,12 +351,12 @@ def build_cover(c):
 def build_january(c):
     p = Page(c, "january")
     background(p)
-    header_band(p, C["raspberry"], "MONTH 01  |  2027", "January", C["white"], sub="a fresh start")
-    p.washi(250, 22, 120, 26, -6, "limeade", "cherry", "stripes")
-    p.washi(1040, 104, 110, 24, 8, "strawberry", "white", "dots")
-    p.star(1074, 40, 10, C["limeade"])
-    p.sparkle(330, 60, 9, C["strawberry"])
-    p.button(930, 40, 150, 46, "Week 1  ›", C["limeade"], C["ink"], "goto", "week", size=14)
+    header_band(p, C["deep"], "MONTH 01  |  2027", "January", C["white"], sub="a fresh start")
+    p.washi(250, 22, 120, 26, -6, "highlight", "primary", "stripes")
+    p.washi(1040, 104, 110, 24, 8, "accent", "white", "dots")
+    p.star(1074, 40, 10, C["highlight"])
+    p.sparkle(330, 60, 9, C["blush"])
+    p.button(930, 40, 150, 46, "Week 1  ›", C["highlight"], C["ink"], "goto", "week", size=14)
 
     # grid
     gx, gy = 30, 122
@@ -369,7 +369,7 @@ def build_january(c):
     names = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
     for i, n in enumerate(names):
         x = gx + wk_w + i * col_w
-        colr = "strawberry" if i >= 5 else "blueberry"
+        colr = "blush" if i >= 5 else "cool"
         p.rect(x + 2, gy, col_w - 4, head_h, fill=C[colr], r=8)
         p.text(x + col_w / 2, gy + 20, n, "label_bold", 11, C["ink"], align="centre", tracking=1.6)
     for r_i, week in enumerate(weeks):
@@ -377,7 +377,7 @@ def build_january(c):
         iso_week = week[0].isocalendar()[1]
         is_sample = week[0] == cfg.SAMPLE_WEEK_START
         if is_sample:
-            p.button(gx + 4, y + 8, wk_w - 14, row_h - 16, "", C["cherry"], C["white"], "goto", "week")
+            p.button(gx + 4, y + 8, wk_w - 14, row_h - 16, "", C["primary"], C["white"], "goto", "week")
             c.saveState()
             c.translate(gx + 4 + (wk_w - 14) / 2, fy(y + row_h / 2))
             c.rotate(90)
@@ -387,34 +387,40 @@ def build_january(c):
             c.restoreState()
         else:
             p.text(gx + 4 + (wk_w - 14) / 2, y + row_h / 2 + 5, f"W{iso_week}", "label", 11,
-                   tint("raspberry", 0.6), align="centre", tracking=1)
+                   tint("deep", 0.6), align="centre", tracking=1)
         for d_i, day in enumerate(week):
             x = gx + wk_w + d_i * col_w
             in_month = day.month == cfg.SAMPLE_MONTH
             weekend = d_i >= 5
             if in_month:
-                fill = tint("strawberry" if weekend else "blueberry", 0.2)
+                fill = tint("blush" if weekend else "cool", 0.2)
                 if is_sample:
-                    fill = tint("limeade", 0.3)
+                    fill = tint("highlight", 0.3)
             else:
                 fill = Color(0.94, 0.93, 0.92)
             p.rect(x + 2, y + 2, col_w - 4, row_h - 4, fill=fill, r=8)
             num_col = C["ink"] if in_month else Color(0.62, 0.6, 0.58)
-            p.text(x + 10, y + 24, str(day.day), "display", 20, num_col)
+            if is_sample and in_month:
+                # dates in a built week are tappable badges that open that week
+                bw = 42 if day.day >= 10 else 36
+                p.button(x + 6, y + 6, bw, 32, str(day.day), C["primary"], C["white"], "goto", "week",
+                         size=15, font="label_bold")
+            else:
+                p.text(x + 10, y + 24, str(day.day), "display", 20, num_col)
             if day in cfg.KEY_DATES and in_month:
                 lbl = cfg.KEY_DATES[day]
                 lw = p.width(lbl, "label", 8.5) + 12
-                p.rect(x + 8, y + 34, lw, 17, fill=C["cherry"], r=8.5)
+                p.rect(x + 8, y + 34, lw, 17, fill=C["primary"], r=8.5)
                 p.text(x + 8 + lw / 2, y + 46, lbl, "label", 8.5, C["white"], align="centre")
     # this month panels
     px, pw = 818, 282
-    p.rect(px, gy, pw, 338, fill=tint("limeade", 0.32), r=16)
-    p.sticker(px + 14, gy - 10, "Key dates", C["limeade"], C["ink"], size=17, angle=-3)
-    p.ruled(px + 18, gy + 44, pw - 36, 338 - 50, 32, tint("raspberry", 0.25))
-    p.rect(px, gy + 356, pw, 800 - gy - 356, fill=tint("strawberry", 0.32), r=16)
-    p.sticker(px + 14, gy + 346, "This month I want to...", C["strawberry"], C["raspberry"], size=16, angle=2)
-    p.ruled(px + 18, gy + 400, pw - 36, 800 - gy - 400, 32, tint("raspberry", 0.25))
-    p.star(px + pw - 20, gy + 360, 9, C["cherry"])
+    p.rect(px, gy, pw, 338, fill=tint("highlight", 0.32), r=16)
+    p.sticker(px + 14, gy - 10, "Key dates", C["highlight"], C["ink"], size=17, angle=-3)
+    p.ruled(px + 18, gy + 44, pw - 36, 338 - 50, 32, tint("deep", 0.25))
+    p.rect(px, gy + 356, pw, 800 - gy - 356, fill=tint("blush", 0.32), r=16)
+    p.sticker(px + 14, gy + 346, "This month I want to...", C["blush"], C["deep"], size=16, angle=2)
+    p.ruled(px + 18, gy + 400, pw - 36, 800 - gy - 400, 32, tint("deep", 0.25))
+    p.star(px + pw - 20, gy + 360, 9, C["primary"])
     p.tabs()
 
 
@@ -426,10 +432,9 @@ def day_cell(p, x, y, w, h, day, colour, ink):
     num = f"{day.day} {day.strftime('%b')}"
     p.text(x + 62, y + 32, num, "display", 24, ink)
     bw, bh = 98, 32
-    p.button(x + w - bw - 8, y + 6, bw, bh, "+ Calendar", C["white"], C["cherry"], "uri",
+    p.button(x + w - bw - 8, y + 6, bw, bh, "+ Calendar", C["white"], C["deep"], "uri",
              cfg.calendar_url(day), size=11.5, font="label_bold")
-    p.ruled(x + 14, y + 44, w - 28, h - 44, 29, tint(colour, cfg.TINT_LINES + 0.2) if colour != "limeade"
-            else tint("raspberry", 0.25), first=31)
+    p.ruled(x + 14, y + 44, w - 28, h - 44, 29, tint("ink", 0.16), first=31)
 
 
 def build_week(c):
@@ -439,14 +444,14 @@ def build_week(c):
     days = [start + dt.timedelta(days=i) for i in range(7)]
     end = days[-1]
     iso_week = start.isocalendar()[1]
-    header_band(p, C["cherry"], f"WEEK {iso_week}  |  JANUARY 2027",
+    header_band(p, C["primary"], f"WEEK {iso_week}  |  JANUARY 2027",
                 f"{start.day} to {end.day} January", C["white"], sub=str(cfg.YEAR))
-    p.washi(150, 20, 120, 26, -7, "limeade", "cherry", "stripes")
-    p.washi(700, 106, 130, 24, 4, "blueberry", "white", "dots")
-    p.star(470, 46, 9, C["limeade"])
+    p.washi(150, 20, 120, 26, -7, "highlight", "primary", "stripes")
+    p.washi(700, 106, 130, 24, 4, "teal", "white", "dots")
+    p.star(470, 46, 9, C["highlight"])
     p.sparkle(500, 86, 7, C["white"])
-    p.button(796, 40, 136, 46, "‹  January", C["white"], C["raspberry"], "goto", "january", size=14)
-    p.button(944, 40, 136, 46, "Work  ›", C["limeade"], C["ink"], "goto", "work", size=14)
+    p.button(796, 40, 136, 46, "‹  January", C["white"], C["deep"], "goto", "january", size=14)
+    p.button(944, 40, 136, 46, "Work  ›", C["highlight"], C["ink"], "goto", "work", size=14)
 
     top = 122
     bottom = 800
@@ -454,37 +459,37 @@ def build_week(c):
     col_w = 342
     row_h = (bottom - top - 3 * gap) / 4
     xs = [30, 30 + col_w + gap]
-    colours = ["blueberry", "blueberry", "blueberry", "blueberry", "blueberry", "strawberry", "strawberry"]
+    colours = cfg.DAY_HEADER_ROLES
     slots = [(0, 0), (0, 1), (0, 2), (0, 3), (1, 1), (1, 2), (1, 3)]  # Mon-Thu left, Fri-Sun right
     for day, (col, row), colr in zip(days, slots, colours):
         day_cell(p, xs[col], top + row * (row_h + gap), col_w, row_h, day, colr, C["ink"])
 
     # priorities block (top right of the days)
     x, y = xs[1], top
-    p.rect(x, y, col_w, row_h, fill=tint("raspberry", 0.12), r=14)
-    p.rect(x, y, col_w, 44, fill=C["raspberry"], r=14)
-    p.rect(x, y + 30, col_w, 14, fill=C["raspberry"])
+    p.rect(x, y, col_w, row_h, fill=tint("deep", 0.12), r=14)
+    p.rect(x, y, col_w, 44, fill=C["deep"], r=14)
+    p.rect(x, y + 30, col_w, 14, fill=C["deep"])
     p.text(x + 14, y + 29, "TOP 3 THIS WEEK", "label_bold", 12, C["white"], tracking=2)
-    p.star(x + col_w - 22, y + 22, 9, C["limeade"])
-    p.sparkle(x + col_w - 44, y + 16, 6, C["strawberry"])
+    p.star(x + col_w - 22, y + 22, 9, C["highlight"])
+    p.sparkle(x + col_w - 44, y + 16, 6, C["blush"])
     for i in range(3):
         ly = y + 44 + 14 + i * 34
-        p.circle(x + 26, ly + 10, 11, C["cherry"])
+        p.circle(x + 26, ly + 10, 11, C["primary"])
         p.text(x + 26, ly + 15, str(i + 1), "label_bold", 12, C["white"], align="centre")
-        p.line(x + 46, ly + 22, x + col_w - 16, ly + 22, tint("raspberry", 0.45), 0.8)
+        p.line(x + 46, ly + 22, x + col_w - 16, ly + 22, tint("deep", 0.45), 0.8)
 
     # WAITING ON (made to stand out)
     wx, wy, ww, wh = 742, top, 358, 418
     p.rect(wx + 4, wy + 6, ww, wh, fill=C["ink"], r=18, alpha=0.14)
-    p.rect(wx, wy, ww, wh, fill=C["cherry"], r=18)
-    p.rect(wx + 6, wy + 6, ww - 12, wh - 12, fill=tint("limeade", 0.55), r=13)
-    p.washi(wx + ww - 50, wy - 2, 100, 24, 10, "strawberry", "cherry", "check")
-    p.sticker(wx + 16, wy + 16, "Waiting on", C["cherry"], C["white"], size=22, angle=-2)
-    p.star(wx + 182, wy + 34, 10, C["cherry"])
+    p.rect(wx, wy, ww, wh, fill=C["primary"], r=18)
+    p.rect(wx + 6, wy + 6, ww - 12, wh - 12, fill=tint("highlight", 0.55), r=13)
+    p.washi(wx + ww - 50, wy - 2, 100, 24, 10, "blush", "primary", "check")
+    p.sticker(wx + 16, wy + 16, "Waiting on", C["primary"], C["white"], size=22, angle=-2)
+    p.star(wx + 182, wy + 34, 10, C["primary"])
     p.text(wx + 22, wy + 78, "Approvals, replies and deadlines I'm chasing", "body", 10.5, C["ink"])
     hy = wy + 92
     dcol = 104
-    p.rect(wx + 14, hy, ww - 28, 26, fill=C["raspberry"], r=7)
+    p.rect(wx + 14, hy, ww - 28, 26, fill=C["deep"], r=7)
     p.text(wx + 26, hy + 17.5, "WHAT I'M CHASING", "label_bold", 10, C["white"], tracking=1.4)
     p.text(wx + ww - 14 - dcol / 2, hy + 17.5, "FOLLOW-UP DATE", "label_bold", 9, C["white"], align="centre", tracking=0.8)
     split = wx + ww - 14 - dcol
@@ -492,38 +497,38 @@ def build_week(c):
     row_gap = 36
     yy = rows_top + row_gap
     while yy <= wy + wh - 16:
-        p.line(wx + 18, yy, wx + ww - 18, yy, tint("raspberry", 0.5), 0.8)
-        p.rect(wx + 20, yy - 15, 10, 10, stroke=tint("raspberry", 0.7), lw=1.1, r=2)  # tick box
+        p.line(wx + 18, yy, wx + ww - 18, yy, tint("deep", 0.5), 0.8)
+        p.rect(wx + 20, yy - 15, 10, 10, stroke=tint("deep", 0.7), lw=1.1, r=2)  # tick box
         yy += row_gap
-    p.line(split, rows_top + 4, split, wy + wh - 20, tint("raspberry", 0.5), 0.8, dash=(3, 3))
+    p.line(split, rows_top + 4, split, wy + wh - 20, tint("deep", 0.5), 0.8, dash=(3, 3))
 
     # brain dump
     bx, by, bw, bh = 742, top + wh + 16, 358, bottom - (top + wh + 16)
-    p.rect(bx, by, bw, bh, fill=tint("blueberry", 0.3), r=18)
-    p.sticker(bx + 14, by - 12, "Brain dump", C["blueberry"], C["ink"], size=18, angle=2)
+    p.rect(bx, by, bw, bh, fill=tint("cool", 0.3), r=18)
+    p.sticker(bx + 14, by - 12, "Brain dump", C["cool"], C["ink"], size=18, angle=2)
     p.text(bx + bw - 16, by + 24, "Get it out of your head. Sort it later.", "display_italic", 13, C["ink"], align="right")
-    p.dots(bx + 6, by + 30, bw - 12, bh - 34, 18, tint("blueberry", 0.95), r=1.0)
+    p.dots(bx + 6, by + 30, bw - 12, bh - 34, 18, tint("cool", 0.95), r=1.0)
     p.tabs()
 
 
 def build_work(c):
     p = Page(c, "work")
     background(p)
-    header_band(p, C["blueberry"], "WORK  |  PROJECTS AND FOLLOW-UPS", "Work", C["ink"], sub="what's moving, what's stuck")
-    p.washi(120, 20, 110, 26, -8, "cherry", "white", "dots")
-    p.washi(560, 104, 120, 24, 5, "limeade", "cherry", "stripes")
-    p.star(640, 44, 9, C["cherry"])
+    header_band(p, C["cool"], "WORK  |  PROJECTS AND FOLLOW-UPS", "Work", C["ink"], sub="what's moving, what's stuck")
+    p.washi(120, 20, 110, 26, -8, "accent", "white", "dots")
+    p.washi(560, 104, 120, 24, 5, "highlight", "primary", "stripes")
+    p.star(640, 44, 9, C["primary"])
     p.sparkle(668, 78, 7, C["white"])
     bx = 1080 - 170
     if cfg.LIFE_HQ_URL:
-        p.button(bx - 160, 40, 150, 46, cfg.LIFE_HQ_LABEL + "  ↗", C["raspberry"], C["white"], "uri",
+        p.button(bx - 160, 40, 150, 46, cfg.LIFE_HQ_LABEL + "  ↗", C["deep"], C["white"], "uri",
                  cfg.LIFE_HQ_URL, size=13)
-    p.button(bx, 40, 170, 46, "‹  Back to week", C["cherry"], C["white"], "goto", "week", size=14)
+    p.button(bx, 40, 170, 46, "‹  Back to week", C["primary"], C["white"], "goto", "week", size=14)
 
     # project table
     tx, ty, tw = 30, 124, 1070
-    cols = [("PROJECT / CAMPAIGN", 238, "blueberry"), ("NEXT ACTION", 320, "strawberry"),
-            ("DUE", 96, "blueberry"), ("WAITING ON (WHO / WHAT)", 300, "limeade"), ("CHASE ON", 116, "limeade")]
+    cols = [("PROJECT / CAMPAIGN", 238, "cool"), ("NEXT ACTION", 320, "blush"),
+            ("DUE", 96, "lavender"), ("WAITING ON (WHO / WHAT)", 300, "highlight"), ("CHASE ON", 116, "highlight")]
     rows = 8
     row_h = 42
     head_h = 32
@@ -531,27 +536,27 @@ def build_work(c):
     p.rect(tx, ty, tw, table_h, fill=C["white"], r=16)
     x = tx
     for label, w, colr in cols:
-        body_fill = tint(colr, 0.3 if colr == "limeade" else 0.16)
+        body_fill = tint(colr, 0.3 if colr == "highlight" else 0.16)
         p.rect(x + 3, ty + 3, w - 6, table_h - 6, fill=body_fill, r=12)
         p.rect(x + 3, ty + 3, w - 6, head_h, fill=C[colr], r=12)
         p.text(x + 14, ty + 24, label, "label_bold", 10, C["ink"], tracking=1.2)
         x += w
     for i in range(1, rows + 1):
         yy = ty + head_h + i * row_h
-        p.line(tx + 10, yy, tx + tw - 10, yy, tint("raspberry", 0.3), 0.8)
-    p.star(tx + tw - 14, ty + 2, 11, C["cherry"])
+        p.line(tx + 10, yy, tx + tw - 10, yy, tint("deep", 0.3), 0.8)
+    p.star(tx + tw - 14, ty + 2, 11, C["primary"])
 
     # notes and ideas
     ny = ty + table_h + 22
     nh = 800 - ny
-    p.rect(30, ny, 700, nh, fill=tint("strawberry", 0.25), r=18)
-    p.sticker(44, ny - 12, "Meeting notes", C["strawberry"], C["raspberry"], size=18, angle=-2)
+    p.rect(30, ny, 700, nh, fill=tint("blush", 0.25), r=18)
+    p.sticker(44, ny - 12, "Meeting notes", C["blush"], C["deep"], size=18, angle=-2)
     p.text(716, ny + 24, "Who, what was decided, what I owe", "display_italic", 13, C["ink"], align="right")
-    p.dots(36, ny + 30, 688, nh - 34, 18, tint("raspberry", 0.35), r=1.0)
-    p.rect(748, ny, 352, nh, fill=tint("limeade", 0.4), r=18)
-    p.sticker(762, ny - 12, "Ideas", C["limeade"], C["ink"], size=18, angle=3)
-    p.washi(1060, ny + nh - 6, 90, 22, -10, "blueberry", "white", "stripes")
-    p.ruled(764, ny + 30, 320, nh - 40, 30, tint("raspberry", 0.3), first=34)
+    p.dots(36, ny + 30, 688, nh - 34, 18, tint("deep", 0.35), r=1.0)
+    p.rect(748, ny, 352, nh, fill=tint("mint", 0.5), r=18)
+    p.sticker(762, ny - 12, "Ideas", C["mint"], C["ink"], size=18, angle=3)
+    p.washi(1060, ny + nh - 6, 90, 22, -10, "cool", "white", "stripes")
+    p.ruled(764, ny + 30, 320, nh - 40, 30, tint("deep", 0.3), first=34)
     p.tabs()
 
 

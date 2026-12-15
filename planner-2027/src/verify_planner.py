@@ -103,6 +103,9 @@ def main():
     for frm, to in [("cover", "january"), ("cover", "week"), ("january", "week"), ("week", "work"),
                     ("work", "week"), ("week", "january")]:
         check((frm, to) in routes, f"route {frm} -> {to}")
+    date_links = sorted(int(l["label"]) for l in spec["links"]
+                        if l["page_name"] == "january" and l["label"].isdigit() and l["target"] == "week")
+    check(date_links == list(range(4, 11)), f"January dates 4 to 10 each link to the week page ({date_links})")
     for p in PAGES:
         tabs = {l["target"] for l in spec["links"] if l["page_name"] == p and l["label"].startswith("Tab")}
         check(tabs == set(PAGES), f"{p}: all 4 side tabs go to real pages")

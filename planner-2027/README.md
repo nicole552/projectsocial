@@ -3,7 +3,7 @@
 Four landscape pages (1180 x 820 pt, the iPad Air's landscape size):
 
 1. **Cover**: buttons to January and to the sample week
-2. **January 2027**: Monday-start grid, key dates, "Week 1" button on the 4 to 10 Jan row
+2. **January 2027**: Monday-start grid, key dates, "Week 1" button on the 4 to 10 Jan row. Dates 4 to 10 are coloured badges that open the week. In the full year every date will open its own week.
 3. **Week of 4 to 10 January 2027**: seven dated days, Top 3, **Waiting on** (What I'm chasing / Follow-up date), brain dump, seven **+ Calendar** buttons
 4. **Work**: project / next action / due / waiting on / chase on table, meeting notes, ideas
 
@@ -26,13 +26,13 @@ Everything is in `src/planner_config.py`:
 
 | Setting | What it does |
 | --- | --- |
-| `COLOURS` | All hex colours. **Provisional palette**: cherry `#DB1374`, blueberry `#B9C9E7`, limeade `#DBE586`, strawberry `#EFC0DA`, raspberry `#991E5A` from `colourpallete/download (1).png`; ink `#2D2926` and paper `#FAF6F0` from Project Social. |
+| `ACTIVE_PALETTE` / `PALETTES` | Colours, by role. **Provisional.** Active: `retro_sorbet` from the 12-colour swatch in `colourpallete/` (Canned Tomato `#EF6545`, Bali Pool `#037F71`, Dip at Twilight `#AECFD0`, Beach Umbrella `#FFD094`, Shortcake `#FCC4C0`, Mint No Chip `#DDF2B8`, Baby Lavender `#F9D4F8`, Baby Shower `#EA5E86`, Iced Tang `#F49625`, Bahamas Beach `#57B1A8`, ink Valentine Chocolate `#422F0E`). The first version is kept as `fruit`; set `ACTIVE_PALETTE = "fruit"` to switch back. |
 | `FONTS` | Cormorant Garamond (headings, dates, sticker labels) and Poppins (labels, buttons). Both are Project Social's web fonts and free under the SIL Open Font Licence. Cormorant Garamond only ships as a variable font, so static weights are cut from it at build time. |
 | `SHORTCUT_NAME` | Must match the iPad Shortcut name exactly: `Planner Add Event`. |
 | `LIFE_HQ_URL` | Currently `None`, so no Life HQ button is drawn. Paste the exact `https://` address of a Life HQ view and rebuild to add a button to the Work page header. No passwords or tokens in the link. |
 | `KEY_DATES` | Holiday labels on the month grid (New Year's Day, Australia Day). |
 
-Substitutions: Project Social's terracotta isn't used because it fights the supplied pinks. Moon Creme and Perfect Lemonade (logo-only fonts) aren't used.
+Substitutions: Project Social's terracotta isn't used (the supplied swatches replace it). Moon Creme and Perfect Lemonade (logo-only fonts) aren't used.
 
 ## Goodnotes import
 
@@ -66,7 +66,7 @@ Test it first with a throwaway calendar (Calendar app > Calendars > Add Calendar
 
 - [ ] PDF imports as one landscape notebook with 4 pages
 - [ ] Cover buttons go to January and to the week
-- [ ] January's pink **WEEK 1** button goes to the week page
+- [ ] January's **WEEK 1** button and the 4 to 10 date badges go to the week page
 - [ ] Week: "January" and "Work" buttons; Work: "Back to week" button
 - [ ] All four side tabs work on every page
 - [ ] Each **+ Calendar** opens Shortcuts (Goodnotes may ask "Open in Shortcuts?") and the date picker shows the right day

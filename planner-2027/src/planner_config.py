@@ -13,25 +13,70 @@ import datetime as dt
 PAGE_W, PAGE_H = 1180, 820
 
 # ---------------------------------------------------------------------------
-# PALETTE  (PROVISIONAL)
-# The five fruit colours come from the supplied swatch:
-#   digitalplannerdesign/colourpallete/download (1).png
-# Ink and paper borrow Project Social's charcoal and cream so dark pen sits
-# well on the page. Project Social's terracotta is not used on purpose: it
-# clashes with the supplied pinks. Swap any hex here to rebrand the planner.
+# PALETTES
+# The build code only uses ROLE names (primary, deep, cool ...). Each palette
+# below fills those roles with hex values, so switching the whole planner's
+# look is one line: ACTIVE_PALETTE.
+#
+# Roles:
+#   primary    week header, main buttons, Waiting on border  (white text on it)
+#   deep       month header, Top 3, strong labels            (white text on it)
+#   cool       day headers, Work header                      (ink text on it)
+#   highlight  Waiting on panel, "Week" tab, light buttons   (ink text on it)
+#   blush      weekend headers, soft accents                 (ink text on it)
+#   mint, lavender, accent, accent2   extra colour for day headers and decoration
+#   ink        all small text and lines
+#   paper      page background
 # ---------------------------------------------------------------------------
-PALETTE_STATUS = "Provisional: supplied fruit swatch + Project Social charcoal/cream"
-
-COLOURS = {
-    "cherry":     "#DB1374",  # supplied. Week header, key buttons, Waiting on border
-    "blueberry":  "#B9C9E7",  # supplied. Day headers, Work header, brain dump
-    "limeade":    "#DBE586",  # supplied. Waiting on panel, highlights
-    "strawberry": "#EFC0DA",  # supplied. Weekend headers, soft accents
-    "raspberry":  "#991E5A",  # supplied. Month header, priorities, strong labels
-    "ink":        "#2D2926",  # Project Social charcoal. All small text
-    "paper":      "#FAF6F0",  # Project Social cream. Page background
-    "white":      "#FFFFFF",
+PALETTES = {
+    # Second supplied swatch (15 Dec 2026):
+    # colourpallete/Color Palette for Graphic Designers, Brand Identity, Logo Design, Art & Other Creative Pursuits.png
+    "retro_sorbet": {
+        "status": "Provisional: supplied 12-colour swatch (retro sorbet)",
+        "primary":   "#EF6545",  # Canned Tomato
+        "deep":      "#037F71",  # Bali Pool
+        "cool":      "#AECFD0",  # Dip at Twilight
+        "highlight": "#FFD094",  # Beach Umbrella
+        "blush":     "#FCC4C0",  # Shortcake
+        "mint":      "#DDF2B8",  # Mint No Chip
+        "lavender":  "#F9D4F8",  # Baby Lavender
+        "accent":    "#EA5E86",  # Baby Shower
+        "accent2":   "#F49625",  # Iced Tang
+        "teal":      "#57B1A8",  # Bahamas Beach
+        "corn":      "#F7E9B2",  # Buttered Corn
+        "ink":       "#422F0E",  # Valentine Chocolate
+        "paper":     "#FCF7F1",  # swatch background
+        "white":     "#FFFFFF",
+        "day_headers": ["cool", "mint", "lavender", "cool", "mint", "blush", "blush"],
+    },
+    # First supplied swatch: colourpallete/download (1).png
+    # Ink/paper are Project Social charcoal and cream.
+    "fruit": {
+        "status": "Provisional: supplied fruit swatch + Project Social charcoal/cream",
+        "primary":   "#DB1374",  # cherry
+        "deep":      "#991E5A",  # raspberry
+        "cool":      "#B9C9E7",  # blueberry
+        "highlight": "#DBE586",  # limeade
+        "blush":     "#EFC0DA",  # strawberry
+        "mint":      "#DBE586",  # limeade
+        "lavender":  "#EFC0DA",  # strawberry
+        "accent":    "#DB1374",  # cherry
+        "accent2":   "#DBE586",  # limeade
+        "teal":      "#B9C9E7",  # blueberry
+        "corn":      "#DBE586",  # limeade
+        "ink":       "#2D2926",  # Project Social charcoal
+        "paper":     "#FAF6F0",  # Project Social cream
+        "white":     "#FFFFFF",
+        "day_headers": ["cool", "cool", "cool", "cool", "cool", "blush", "blush"],
+    },
 }
+
+ACTIVE_PALETTE = "retro_sorbet"   # change to "fruit" for the first version
+
+_pal = PALETTES[ACTIVE_PALETTE]
+PALETTE_STATUS = _pal["status"]
+DAY_HEADER_ROLES = _pal["day_headers"]
+COLOURS = {k: v for k, v in _pal.items() if isinstance(v, str) and v.startswith("#")}
 
 # How much of each colour to keep when making soft writing-panel tints
 # (0 = white, 1 = full colour). Low numbers keep handwriting easy to read.

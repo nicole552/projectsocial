@@ -278,9 +278,21 @@ def background(p, colour=None):
     p.rect(0, 0, W, H, fill=colour or C["paper"])
 
 
+LAYOUT = cfg.WEEK_LAYOUT
+
+
 def header_band(p, colour, eyebrow, title, ink, sub=None):
+    if LAYOUT == "columns":
+        # editorial header: no band, big serif title, terracotta eyebrow, fine rule
+        p.text(32, 46, eyebrow, "label_bold", 11, C["primary"], tracking=3)
+        p.text(30, 92, title, "display", 44, C["ink"])
+        if sub:
+            tw = p.width(title, "display", 44)
+            p.text(30 + tw + 14, 91, sub, "display_italic", 22, C["primary"])
+        p.line(30, 108, 1100, 108, C["ink"], 1.2)
+        p.line(30, 112, 1100, 112, C["primary"], 0.6)
+        return
     p.rect(30, 22, 1070, 82, fill=colour, r=10)
-    # confetti dots inside the band, kept away from the text
     p.text(56, 50, eyebrow, "label", 11, ink, tracking=2.6)
     p.text(54, 88, title, "display", 36, ink)
     if sub:
@@ -485,6 +497,78 @@ def build_week(c):
     p.tabs()
 
 
+
+def build_week_columns(c):
+    """Layout B: seven tall day columns across the top, a wide Waiting on strip below."""
+    p = Page(c, "week")
+    background(p)
+    start = cfg.SAMPLE_WEEK_START
+    days = [start + dt.timedelta(days=i) for i in range(7)]
+    iso_week = start.isocalendar()[1]
+    header_band(p, C["deep"], f"WEEK {iso_week}  |  {cfg.YEAR}", "January",
+                C["ink"], sub=f"{days[0].day} to {days[-1].day}")
+    p.button(812, 44, 130, 42, "\u2039  January", tint("cool", 0.7), C["ink"], "goto", "january", size=13)
+    p.button(952, 44, 148, 42, "Work  \u203a", C["primary"], C["white"], "goto", "work", size=13)
+
+    # --- day columns
+    top, gap = 128, 8
+    col_w = (1070 - 6 * gap) / 7
+    col_h = 372
+    for i, day in enumerate(days):
+        x = 30 + i * (col_w + gap)
+        weekend = i >= 5
+        acc = "teal" if weekend else "primary"
+        p.rect(x, top, col_w, col_h, fill=C["white"], r=6)
+        p.rect(x, top, col_w, 5, fill=C[acc], r=2)
+        p.text(x + 12, top + 28, day.strftime("%a").upper(), "label_bold", 10.5, C[acc], tracking=2.4)
+        p.text(x + col_w - 12, top + 50, str(day.day), "display", 42, C["ink"], align="right")
+        p.text(x + 12, top + 50, day.strftime("%b"), "display_italic", 16, C["ink"])
+        p.button(x + 8, top + 62, col_w - 16, 30, "+ Calendar", tint("blush" if weekend else "cool", 0.75), C["ink"],
+                 "uri", cfg.calendar_url(day), size=11, font="label_bold")
+        p.ruled(x + 10, top + 98, col_w - 20, col_h - 98, 27, tint("ink", 0.14), first=27)
+
+    # --- bottom strip
+    by = top + col_h + 22
+    bh = 800 - by
+
+    # Top 3
+    tx, tw = 30, 250
+    p.rect(tx, by, tw, bh, fill=tint("cool", 0.45), r=6)
+    p.text(tx + 16, by + 30, "TOP 3 THIS WEEK", "label_bold", 10.5, C["ink"], tracking=2.2)
+    p.line(tx + 16, by + 40, tx + 60, by + 40, C["primary"], 1.5)
+    for i in range(3):
+        ly = by + 62 + i * 70
+        p.text(tx + 16, ly + 18, str(i + 1), "display", 30, C["primary"])
+        p.line(tx + 44, ly + 20, tx + tw - 16, ly + 20, tint("ink", 0.3), 0.8)
+        p.line(tx + 44, ly + 46, tx + tw - 16, ly + 46, tint("ink", 0.15), 0.6)
+
+    # Waiting on: the widest, warmest block on the page
+    wx, ww = tx + tw + 14, 520
+    p.rect(wx, by, ww, bh, fill=C["primary"], r=6)
+    p.rect(wx + 3, by + 42, ww - 6, bh - 45, fill=tint("highlight", 0.4), r=4)
+    p.text(wx + 18, by + 28, "WAITING ON", "label_bold", 14, C["white"], tracking=3.5)
+    p.text(wx + ww - 18, by + 27, "approvals, replies, deadlines", "display_italic", 15, C["white"], align="right")
+    dcol = 130
+    split = wx + ww - 16 - dcol
+    p.text(wx + 40, by + 64, "WHAT I'M CHASING", "label_bold", 9.5, C["ink"], tracking=1.5)
+    p.text(split + dcol / 2, by + 64, "FOLLOW-UP DATE", "label_bold", 9.5, C["ink"], align="centre", tracking=1)
+    yy = by + 104
+    while yy <= by + bh - 10:
+        p.rect(wx + 18, yy - 15, 10, 10, stroke=C["primary"], lw=1.1, r=2)
+        p.line(wx + 16, yy, wx + ww - 16, yy, tint("primary", 0.45), 0.8)
+        yy += 34
+    p.line(split, by + 50, split, by + bh - 10, tint("primary", 0.5), 0.8, dash=(3, 3))
+
+    # Brain dump
+    dx = wx + ww + 14
+    dw = 1100 - dx
+    p.rect(dx, by, dw, bh, fill=tint("blush", 0.55), r=6)
+    p.text(dx + 16, by + 30, "BRAIN DUMP", "label_bold", 10.5, C["ink"], tracking=2.2)
+    p.line(dx + 16, by + 40, dx + 60, by + 40, C["primary"], 1.5)
+    p.dots(dx + 4, by + 44, dw - 8, bh - 48, 18, tint("primary", 0.35), r=0.9)
+    p.tabs()
+
+
 def build_work(c):
     p = Page(c, "work")
     background(p)
@@ -569,7 +653,8 @@ def build(out_path):
     c.setTitle(f"{cfg.YEAR} Planner prototype")
     c.setAuthor(cfg.OWNER_NAME)
     c.setSubject("Goodnotes planner prototype: cover, January, week of 4 Jan 2027, Work")
-    for builder in (build_cover, build_january, build_week, build_work):
+    week_builder = build_week_columns if LAYOUT == "columns" else build_week
+    for builder in (build_cover, build_january, week_builder, build_work):
         builder(c)
         c.showPage()
     c.save()
@@ -594,5 +679,5 @@ def build(out_path):
 
 
 if __name__ == "__main__":
-    out = build(ROOT / "output" / "planner-2027-prototype.pdf")
+    out = build(ROOT / "output" / cfg.OUTPUT_NAME)
     print(f"Built {out}  ({len(LINKS)} links)")

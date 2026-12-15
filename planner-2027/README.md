@@ -15,10 +15,14 @@ From this folder (`planner-2027/`):
 
 ```bash
 python3 -m pip install reportlab pypdf fonttools pymupdf   # once
-python3 src/build_planner.py && python3 src/verify_planner.py
+python3 src/build_planner.py && python3 src/verify_planner.py                                              # layout B, columns
+PLANNER_LAYOUT=boxes python3 src/build_planner.py && PLANNER_LAYOUT=boxes python3 src/verify_planner.py    # layout A, boxes
 ```
 
-Output: `output/planner-2027-prototype.pdf` plus `output/planner-2027-prototype.links.json` (the map of every tap target). The first build downloads the fonts into `fonts/` (needs internet once).
+Output: `output/planner-2027-prototype-columns.pdf` / `-boxes.pdf`, each with a `.links.json` map of every tap target.
+
+- **Layout B, columns** (default): seven tall day columns across the top, a wide Waiting on strip between Top 3 and Brain dump, editorial headers (big serif title over a fine double rule).
+- **Layout A, boxes**: 2 x 4 day boxes, Waiting on as a tall right-hand panel, solid header bands. The first build downloads the fonts into `fonts/` (needs internet once).
 
 ## Where to change things
 

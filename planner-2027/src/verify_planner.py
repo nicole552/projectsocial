@@ -19,7 +19,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import planner_config as cfg  # noqa: E402
 
-PDF = ROOT / "output" / "planner-2027-prototype.pdf"
+PDF = ROOT / "output" / cfg.OUTPUT_NAME
 MAP = PDF.with_suffix(".links.json")
 PAGES = ["cover", "january", "week", "work"]
 
@@ -128,7 +128,7 @@ def main():
     # each button sits in its own day's cell: sort by visual order (left column then right column, top to bottom)
     order = sorted(cal, key=lambda l: (l["rect"][0], -l["rect"][1]))
     seq = [dt.date.fromisoformat(parse_qs(urlsplit(l["target"]).query)["text"][0]) for l in order]
-    check(seq == expect, "Mon-Thu (left column) and Fri-Sun (right column) buttons carry their own day's date")
+    check(seq == expect, "each day's + Calendar button carries its own date (in visual order)")
     for l in cal:
         print("      ", l["target"])
 

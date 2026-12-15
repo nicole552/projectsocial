@@ -135,6 +135,17 @@ KEY_DATES = {
 OWNER_NAME = "Nicole"
 
 # ---------------------------------------------------------------------------
+# LAYOUT
+#   "columns": seven tall day columns, wide Waiting on strip, editorial headers
+#   "boxes":   2 x 4 day boxes with Waiting on in a right-hand panel
+# Set PLANNER_LAYOUT=boxes in the terminal to build the other one without
+# editing this file.
+# ---------------------------------------------------------------------------
+import os
+WEEK_LAYOUT = os.environ.get("PLANNER_LAYOUT", "columns")
+OUTPUT_NAME = f"planner-2027-prototype-{WEEK_LAYOUT}.pdf"
+
+# ---------------------------------------------------------------------------
 # APPLE CALENDAR HANDOFF
 # Each "+ Calendar" button opens this URL with the day's ISO date as text.
 # The Shortcut name must match the iPad Shortcut exactly.
